@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Dashboard</h2>
+
+<a href="/add-product">
+    <button>Add New Product</button>
+</a>
+
+<hr>
+
+{% if products %}
+<table border="1" cellpadding="8">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Price</th>
+        <th>Quantity</th>
+        <th>Category</th>
+        <th>Action</th>
+    </tr>
+
+    {% for product in products %}
+    <tr>
+        <td>{{ product.ID }}</td>
+        <td>{{ product.name }}</td>
+        <td>{{ product.price }}</td>
+        <td>{{ product.quantity }}</td>
+        <td>{{ product.category }}</td>
+        <td>
+            <a href="/product/{{ product.ID }}">
+                <button>View</button>
+            </a>
+        </td>
+    </tr>
+    {% endfor %}
+
+</table>
+{% else %}
+<p>No products available.</p>
+{% endif %}
+
+{% endblock %}

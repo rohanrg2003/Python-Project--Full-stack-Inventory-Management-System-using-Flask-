@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Login{% endblock %}
+
+{% block content %}
+    <h2><strong>Login</strong></h2>
+    {% if error %}
+        <div class="error">
+            <p style="color: red">
+                {{ error }}
+            </p>
+        </div>
+    {% endif %}
+
+    <form method="post">
+        <label>Username:</label>
+        <input name="username" type="text" required><br><br>
+        <label>Password</label>
+        <input name="password" type="password" required><br><br>
+        <button type="submit">Login</button>
+        <br>
+        <p>
+            Don't have an acc? <a href="{{ url_for('signup') }}">Sign Up</a>
+        </p>
+    </form>
+{% endblock %}
